@@ -8,6 +8,7 @@ from src.infrastructure.embedding.embedding_model import get_embedding_model
 from src.memory.memory_manager import MemoryManager
 from src.memory.store_manager import StoreManager
 from src.memory.tool_box import Toolbox
+from src.memory.tools import register_common_tools, register_summary_tools
 
 
 CONVERSATIONAL_TABLE = "conversational_memory"
@@ -52,6 +53,8 @@ def build_agent() -> MemoryAwareAgent:
     )
 
     toolbox = Toolbox(memory_manager=memory_manager, llm_client=llm_client, embedding_function=embedding_model)
+    register_summary_tools(toolbox, memory_manager, llm_client)
+    register_common_tools(toolbox, memory_manager)
 
     return MemoryAwareAgent(
         memory_manager=memory_manager,

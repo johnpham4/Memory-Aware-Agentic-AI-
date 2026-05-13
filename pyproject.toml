@@ -26,3 +26,6 @@ dependencies = [
     "tavily-python>=0.7.23",
     "tqdm>=4.67.3",
 ]
+
+[project.scripts]
+memory-agent = "src.cli:main"
